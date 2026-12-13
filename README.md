@@ -1,6 +1,3 @@
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fcheretbe.npkn.net%2Fvagrant-openwrt-version-shields%2Fopenwrt-24)](https://app.vagrantup.com/cheretbe/boxes/openwrt-24)
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fcheretbe.npkn.net%2Fvagrant-openwrt-version-shields%2Fopenwrt-25)](https://app.vagrantup.com/cheretbe/boxes/openwrt-25)
-
 # Packer template for building OpenWRT vagrant boxes
 
 * https://downloads.openwrt.org/
@@ -11,10 +8,18 @@
 * https://libvirt.org/drvqemu.html
 * Based on https://github.com/vladimir-babichev/vagrant-openwrt-box
 
-#### Box URLs
+#### Boxes
 
-* OpenWRT v25: https://app.vagrantup.com/cheretbe/boxes/openwrt-25
-* OpenWRT v24: https://app.vagrantup.com/cheretbe/boxes/openwrt-24
+HCP Vagrant (vagrantcloud.com) shuts down on 2026-12-31, so the `cheretbe/openwrt-25` and
+`cheretbe/openwrt-24` boxes will no longer be available there. Build them locally (`task --list`) or
+serve them from your own registry and set `config.vm.box_server_url` to it.
+
+#### Publishing
+
+`task publish` uploads a built box over ssh (rsync) to a self-hosted static Vagrant registry and
+updates its catalog. Copy `.env.example` to `.env` and set the registry host, data directory and
+URL. The ssh agent must hold a key for a user with write access to the data directory.
+Use `task publish -- --dry-run` to check what would be published.
 
 #### Usage example
 

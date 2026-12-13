@@ -1,5 +1,8 @@
 version: '3'
 
+# Registry settings for 'task publish' (see .env.example)
+dotenv: ['.env']
+
 vars:
   OPENWRT_VERSIONS:
     sh: |
@@ -198,26 +201,28 @@ tasks:
     desc: Prepare virtual environment for publishing
     internal: true
     silent: true
-    preconditions:
-      - sh: 'command -v hcp'
-        msg: "hcp binary not found. Use 'sudo apt install hcp' to install it."
     status:
-      - test -f  ~/.cache/venv/vagrant-openwrt/bin/wheel
+      - ~/.cache/venv/vagrant-openwrt/bin/python3 -c 'import questionary, packaging'
     cmds:
       - python3 -m venv ~/.cache/venv/vagrant-openwrt
       - |
         . ~/.cache/venv/vagrant-openwrt/bin/activate || :
         pip install --upgrade pip;
-        pip install wheel;
-        pip install requests questionary;
+        pip install questionary packaging;
 
   publish:
-    desc: Publish a previously built box
+    desc: Publish a previously built box to the Vagrant registry
+    preconditions:
+      - sh: 'command -v rsync'
+        msg: "rsync not found. Use 'sudo apt install rsync' to install it."
+      - sh: 'ssh-add -l'
+        msg: "ssh agent has no keys. Load a key with 'ssh-add'."
     deps:
       - prepare-venv
     cmds:
-      - wget https://raw.githubusercontent.com/cheretbe/notes/refs/heads/master/scripts/vagrant/box_publish.py -O build/box_publish.py
-      - ~/.cache/venv/vagrant-openwrt/bin/python3 build/box_publish.py
+      - mkdir -p {{.BUILD_DIR}}
+      - wget https://raw.githubusercontent.com/cheretbe/notes/refs/heads/master/scripts/vagrant/box_publish.py -O {{.BUILD_DIR}}/box_publish.py
+      - ~/.cache/venv/vagrant-openwrt/bin/python3 {{.BUILD_DIR}}/box_publish.py {{.CLI_ARGS}}
 
   build:
     desc: Build and test all OpenWrt boxes
