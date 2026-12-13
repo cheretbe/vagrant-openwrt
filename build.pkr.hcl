@@ -99,7 +99,7 @@ build {
       "scripts/packages.sh",
       "scripts/vagrant.sh",
       "scripts/cleanup.sh",
-      "scripts/v25_halt_fix.sh"
+      "scripts/halt_fix.sh"
     ]
     start_retry_timeout = "15m"
   }
