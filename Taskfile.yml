@@ -163,6 +163,7 @@ tasks:
       - sudo -n modprobe kvm_intel
       - defer: sudo -n modprobe -r kvm_intel kvm
       - cd tests/vagrant-local && TEST_OPENWRT_VERSION={{.OPENWRT_BRANCH}} vagrant up "openwrt_v{{.OPENWRT_BRANCH}}_libvirt"
+      - cd tests/vagrant-local && TEST_OPENWRT_VERSION={{.OPENWRT_BRANCH}} vagrant halt "openwrt_v{{.OPENWRT_BRANCH}}_libvirt"
       - cd tests/vagrant-local && TEST_OPENWRT_VERSION={{.OPENWRT_BRANCH}} vagrant destroy -f
       - vagrant box remove -f local_test_openwrt_v{{.OPENWRT_BRANCH}}_virtualbox
       - vagrant box remove -f local_test_openwrt_v{{.OPENWRT_BRANCH}}_libvirt
